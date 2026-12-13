@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An Nuha Muhammad N — Portfolio</title>
+<meta name="description" content="Portfolio An Nuha Muhammad N — HTML, CSS, dan Prompt AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0c;
+    --surface: rgba(255,255,255,0.035);
+    --surface-hover: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.09);
+    --text: #f2f2f5;
+    --muted: #8e8e9a;
+    --accent: #1ed760;
+    --accent-2: #7b61ff;
+    --radius: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ambient glow */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(600px circle at 15% 8%, rgba(30,215,96,0.10), transparent 55%),
+      radial-gradient(700px circle at 85% 20%, rgba(123,97,255,0.11), transparent 55%),
+      radial-gradient(500px circle at 50% 100%, rgba(30,215,96,0.05), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem 5rem;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { margin-bottom: 4.5rem; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.4rem, 7vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    margin-bottom: 1.25rem;
+  }
+  h1 .grad {
+    background: linear-gradient(105deg, var(--accent) 0%, #9d8cff 60%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tagline {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+
+  /* ---------- section ---------- */
+  section { margin-bottom: 4rem; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    margin-bottom: 1.5rem;
+  }
+  .sec-head h2 {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sec-head .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ---------- spotify card ---------- */
+  .spotify {
+    display: grid;
+    grid-template-columns: 68px 1fr auto;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 1.15rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(12px);
+    transition: border-color .3s, transform .3s, background .3s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .spotify:hover {
+    border-color: rgba(30,215,96,0.4);
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+  }
+  .spotify:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .cta {
+    display: none;
+    align-items: center;
+    gap: .45rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid rgba(30,215,96,.35);
+    border-radius: 999px;
+    padding: .5rem .95rem;
+    white-space: nowrap;
+    background: rgba(30,215,96,.07);
+  }
+  .spotify:not(.connected) .cta { display: inline-flex; }
+
+  .art {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a20, #26262e);
+    display: grid;
+    place-items: center;
+  }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .art svg { width: 26px; height: 26px; opacity: .35; }
+  .art svg path { fill: currentColor; }
+  .art.connected svg { opacity: 1; color: var(--accent); }
+  .spotify:not(.connected) .art svg { color: #1db954; opacity: .85; }
+
+  .meta { flex: 1; min-width: 0; }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .35rem;
+  }
+  .status.idle { color: var(--muted); }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .status.live .dot {
+    animation: pulse 1.6s ease-in-out infinite;
+    box-shadow: 0 0 0 0 rgba(30,215,96,.6);
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.82); }
+  }
+
+  .track-title {
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: .1rem;
+  }
+  .track-artist {
+    font-size: .85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eq {
+    display: none;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+  .playing .eq { display: flex; }
+  .eq span {
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    height: 20%;
+  }
+  .playing .eq span { animation: bar .9s ease-in-out infinite; }
+  .eq span:nth-child(2) { animation-delay: .18s; }
+  .eq span:nth-child(3) { animation-delay: .36s; }
+  .eq span:nth-child(4) { animation-delay: .54s; }
+  @keyframes bar {
+    0%,100% { height: 20%; }
+    50% { height: 100%; }
+  }
+
+  .progress {
+    margin-top: .7rem;
+    height: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 1s linear;
+  }
+
+  /* ---------- skills ---------- */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .9rem;
+  }
+
+  .skill {
+    padding: 1.4rem 1.3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    min-height: 176px;
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+    transition: border-color .3s, transform .3s, background .3s;
+  }
+  .skill:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: var(--surface-hover);
+    transform: translateY(-3px);
+  }
+  .skill-ico {
+    font-size: 1.35rem;
+    margin-bottom: .75rem;
+    filter: grayscale(.15);
+  }
+  .skill h3 {
+    font-size: .98rem;
+    font-weight: 600;
+    margin-bottom: .25rem;
+  }
+  .skill p {
+    font-size: .84rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), rgba(255,255,255,0.08) 40%, transparent);
+  }
+
+  .item { position: relative; padding-bottom: 1.9rem; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem + 2px);
+    top: 7px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+
+  .item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .6rem;
+    margin-bottom: .2rem;
+  }
+  .item h3 {
+    font-size: .98rem;
+    font-weight: 600;
+  }
+  .item time {
+    font-size: .74rem;
+    color: var(--muted);
+    letter-spacing: .04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .item p {
+    font-size: .87rem;
+    color: var(--muted);
+    max-width: 54ch;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+  }
+  .contacts a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .6rem 1rem;
+    font-size: .84rem;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: border-color .25s, background .25s, transform .25s;
+  }
+  .contacts a:hover {
+    border-color: rgba(30,215,96,.4);
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+  }
+  .contacts a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+    font-size: .76rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 3.5rem 1.15rem 3rem; }
+    .hero { margin-bottom: 3rem; }
+    .spotify { grid-template-columns: 58px 1fr; gap: .9rem; padding: 1rem; }
+    .spotify .cta { grid-column: 1 / -1; justify-content: center; margin-top: .25rem; }
+    .art { width: 58px; height: 58px; }
+    .eq { display: none !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Portfolio</div>
+    <h1>An Nuha<br>Muhammad&nbsp;<span class="grad">N</span></h1>
+    <p class="tagline">Web developer pemula yang fokus di HTML, CSS, dan rekayasa prompt AI. Suka bikin antarmuka yang bersih dan fungsional.</p>
+  </header>
+
+  <!-- SPOTIFY -->
+  <section>
+    <div class="sec-head">
+      <h2>Now Playing</h2>
+      <span class="line"></span>
+    </div>
+    <a class="spotify" id="spCard" href="/login">
+      <div class="art" id="spArt">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.34-1.46c4.56-1.04 8.49-.6 11.66 1.34.35.21.46.67.26 1.02zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 0 1-.54-1.8c4.36-1.32 9.78-.67 13.49 1.6.44.27.58.85.31 1.29zm.13-3.4C15.24 8.35 8.83 8.14 5.13 9.26a1.12 1.12 0 0 1-.65-2.15c4.25-1.28 11.33-1.04 15.79 1.6a1.12 1.12 0 0 1-1.14 1.92z"/></svg>
+      </div>
+      <div class="meta">
+        <div class="status idle" id="spStatus"><span class="dot"></span><span id="spStatusText">Menghubungkan…</span></div>
+        <div class="track-title" id="spTitle">—</div>
+        <div class="track-artist" id="spArtist">Spotify</div>
+        <div class="progress" id="spProgWrap" hidden><i id="spProg"></i></div>
+      </div>
+      <div class="eq" id="spEq"><span></span><span></span><span></span><span></span></div>
+      <span class="cta" id="spCta">Hubungkan Spotify →</span>
+    </a>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="sec-head">
+      <h2>Keahlian</h2>
+      <span class="line"></span>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <div class="skill-ico">🧱</div>
+        <h3>HTML</h3>
+        <p>Struktur halaman semantik, form, aksesibilitas dasar, dan markup yang rapi.</p>
+      </div>
+      <div class="skill">
+        <div class="skill-ico">🎨</div>
+        <h3>CSS</h3>
+        <p>Layout Flexbox &amp; Grid, responsive design, animasi, dan custom property.</p>
+      </div>
+      <div class="skill">
+        <div class="skill-ico">✨</div>
+        <h3>Prompt AI</h3>
+        <p>Menyusun prompt terstruktur untuk hasil konsisten dari model bahasa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <div class="sec-head">
+      <h2>Pengalaman</h2>
+      <span class="line"></span>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="item">
+        <div class="item-top">
+          <h3>Membangun Website Portofolio Pribadi</h3>
+          <time>2026</time>
+        </div>
+        <p>Merancang dan membangun situs portofolio ini dari nol — HTML &amp; CSS murni, dark theme, integrasi Spotify Now Playing lewat Spotify Web API.</p>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <h3>Eksplorasi Prompt Engineering</h3>
+          <time>2025 — sekarang</time>
+        </div>
+        <p>Eksperimen penyusunan prompt untuk berbagai model AI: instruksi berlapis, few-shot example, dan format output terstruktur.</p>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <h3>Belajar Web Development Mandiri</h3>
+          <time>2025</time>
+        </div>
+        <p>Mempelajari dasar HTML, CSS, dan responsive design secara otodidak lewat latihan membangun halaman statis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section>
+    <div class="sec-head">
+      <h2>Kontak</h2>
+      <span class="line"></span>
+    </div>
+    <div class="contacts">
+      <a href="mailto:annuhamuhammadn@gmail.com">✉ Email</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">⌥ GitHub</a>
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener">♫ Spotify</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> An Nuha Muhammad N</span>
+    <span>Dibuat dengan HTML &amp; CSS murni</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  $("year").textContent = new Date().getFullYear();
+
+  var card = $("spCard"), art = $("spArt"), status = $("spStatus"),
+      statusText = $("spStatusText"), title = $("spTitle"), artist = $("spArtist"),
+      eq = $("spEq"), progWrap = $("spProgWrap"), prog = $("spProg");
+
+  var last = null;
+
+  function setArt(url) {
+    if (!url) return;
+    var img = art.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      img.alt = "Album art";
+      art.innerHTML = "";
+      art.appendChild(img);
+    }
+    if (img.src !== url) img.src = url;
+  }
+
+  function render(d) {
+    if (!d) return;
+
+    if (!d.connected) {
+      status.className = "status idle";
+      statusText.textContent = d.configured === false ? "Belum terhubung" : "Offline";
+      title.textContent = "Spotify";
+      artist.textContent = d.configured === false
+        ? "Hubungkan akun untuk menampilkan lagu"
+        : (d.reason ? d.reason.slice(0, 70) : "Tidak tersedia");
+      card.classList.remove("playing");
+      card.classList.remove("connected");
+      art.classList.remove("connected");
+      card.href = "/login";
+      card.removeAttribute("target");
+      progWrap.hidden = true;
+      return;
+    }
+
+    var t = d.track;
+    if (!t) {
+      status.className = "status idle";
+      statusText.textContent = "Tidak ada lagu";
+      title.textContent = "Spotify";
+      artist.textContent = "Belum ada yang diputar";
+      card.classList.remove("playing");
+      card.classList.remove("connected");
+      art.classList.remove("connected");
+      card.href = "/login";
+      card.removeAttribute("target");
+      progWrap.hidden = true;
+      return;
+    }
+
+    title.textContent = t.title;
+    artist.textContent = t.artist + (t.album ? " · " + t.album : "");
+    setArt(t.art);
+    art.classList.add("connected");
+    card.classList.add("connected");
+    if (t.url) {
+      card.href = t.url;
+      card.target = "_blank";
+    }
+
+    if (d.playing) {
+      status.className = "status live";
+      statusText.textContent = "Sedang diputar";
+      card.classList.add("playing");
+    } else {
+      status.className = "status idle";
+      statusText.textContent = "Terakhir diputar";
+      card.classList.remove("playing");
+    }
+
+    if (d.playing && d.duration > 0) {
+      progWrap.hidden = false;
+      prog.style.width = Math.min(100, (d.progress / d.duration) * 100) + "%";
+    } else {
+      progWrap.hidden = true;
+    }
+  }
+
+  function tick() {
+    fetch("/api/now-playing", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { last = d; render(d); })
+      .catch(function () {
+        status.className = "status idle";
+        statusText.textContent = "Offline";
+        title.textContent = "—";
+        artist.textContent = "Server tidak terjangkau";
+      });
+  }
+
+  // progress bar lokal biar halus antar-poll
+  setInterval(function () {
+    if (!last || !last.playing || !last.duration) return;
+    last.progress += 1000;
+    if (last.progress > last.duration) last.progress = last.duration;
+    prog.style.width = Math.min(100, (last.progress / last.duration) * 100) + "%";
+  }, 1000);
+
+  tick();
+  setInterval(tick, 15000);
+})();
+</script>
+</body>
+</html>
